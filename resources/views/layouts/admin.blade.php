@@ -13,7 +13,8 @@
     <aside class="sidebar">
         <a class="brand" href="{{ route('admin.dashboard') }}">kino<span>tower</span></a>
         <p class="nav-label">Рабочая область</p>
-        <a class="nav-link active" href="{{ route('admin.dashboard') }}"><span class="nav-icon">⌂</span> Обзор</a>
+        <a class="nav-link" href="{{ route('admin.dashboard') }}"><span class="nav-icon">⌂</span> Обзор</a>
+        <a class="nav-link {{ request()->routeIs('admin.database.*') ? 'active' : '' }}" href="{{ route('admin.database.index') }}"><span class="nav-icon">▦</span> База данных</a>
         <a class="nav-link" href="{{ route('admin.films.index') }}"><span class="nav-icon">▣</span> Каталог фильмов</a>
         <a class="nav-link" href="{{ route('admin.categories.index') }}"><span class="nav-icon">▤</span> Жанры</a>
         <a class="nav-link" href="{{ route('admin.countries.index') }}"><span class="nav-icon">◎</span> Страны</a>

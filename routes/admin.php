@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\CategoryFilmController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ReviewFilmController;
 use App\Http\Controllers\Admin\RatingFilmController;
+use App\Http\Controllers\Admin\DatabaseController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest:admin')->get('/login', [AuthController::class, 'index'])->name('admin.login');
@@ -16,6 +17,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('guest:admin
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:admin')->name('admin.logout');
 Route::name('admin.')->middleware('auth:admin')->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('database', [DatabaseController::class, 'index'])->name('database.index');
+    Route::get('database/{table}', [DatabaseController::class, 'show'])->where('table', '[a-z_]+')->name('database.table');
     Route::resource('countries', CountryController::class)->except(['show']);
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('films', FilmController::class);
