@@ -40,7 +40,7 @@ class DemoCatalogSeeder extends Seeder
                     'duration' => $duration,
                     'year_of_issue' => $year,
                     'age' => $age,
-                    'link_video' => 'https://www.youtube.com/results?search_query=' . urlencode($name . ' трейлер'),
+                    'link_video' => 'https://www.youtube.com/results?search_query='.urlencode($name.' трейлер'),
                 ],
             );
 

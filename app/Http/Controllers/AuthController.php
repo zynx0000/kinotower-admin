@@ -20,6 +20,7 @@ class AuthController extends Controller
             throw ValidationException::withMessages(['email' => 'Неверный email или пароль.']);
         }
         $request->session()->regenerate();
+
         return redirect()->intended(route('admin.dashboard'));
     }
 
@@ -28,6 +29,7 @@ class AuthController extends Controller
         Auth::guard('admin')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect()->route('admin.login');
     }
 }
