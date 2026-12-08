@@ -11,6 +11,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([GenderSeeder::class, CountrySeeder::class, CategorySeeder::class, AdminSeeder::class]);
+        $this->call([
+            GenderSeeder::class,
+            CountrySeeder::class,
+            CategorySeeder::class,
+            AdminSeeder::class,
+            DemoCatalogSeeder::class,
+        ]);
     }
 }
