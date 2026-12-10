@@ -37,7 +37,7 @@ class FilmFeedbackController extends Controller
         $data = $request->validate([
             'fio' => ['required', 'string', 'max:150'],
             'email' => ['required', 'email', 'max:50'],
-            'ball' => ['required', 'integer', 'between:1,10'],
+            'ball' => ['required', 'integer', 'between:1,5'],
         ]);
 
         $user = $this->findOrCreateViewer($data['fio'], $data['email']);
